@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduGest – Gestion scolaire</title>
+<style>
+:root{--navy:#17324d;--blue:#245b86;--light:#f2f6fa;--line:#dce4ec;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:var(--light);color:#1d2939}
+header{background:var(--navy);color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:23px;margin:0}header small{opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;background:white;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button,.btn{border:0;border-radius:7px;padding:10px 13px;background:var(--blue);color:white;cursor:pointer;font-weight:600}
+nav button{background:#e8eef4;color:var(--navy)}nav button.active{background:var(--blue);color:white}
+main{max-width:1200px;margin:22px auto;padding:0 16px}.panel{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 8px #18324b0a}.panel.active{display:block}
+h2{margin:0 0 16px;color:var(--navy)}h3{margin:18px 0 10px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 5px}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:white;font:inherit}
+.formrow{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0}.formrow>div{flex:1;min-width:150px}
+.btn.secondary{background:#e8eef4;color:var(--navy)}.btn.danger{background:var(--red)}.btn.success{background:var(--green)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{background:#f5f8fb;color:var(--navy)}td input{min-width:65px;padding:7px}
+.tablewrap{overflow-x:auto}.muted{color:#667085}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.stat{padding:15px;background:#f3f7fb;border-radius:9px}.stat b{display:block;font-size:24px;color:var(--blue);margin-top:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.notice{padding:11px;background:#fff8e6;border:1px solid #f4d58d;border-radius:8px;margin:12px 0}
+#report{max-width:850px;margin:15px auto;padding:22px;border:1px solid var(--line);background:white}
+@media print{header,nav,main>.panel:not(#bulletins),.no-print{display:none!important}body{background:white}main{margin:0;padding:0}.panel#bulletins{display:block!important;border:0;box-shadow:none;padding:0}#report{border:0;margin:0;max-width:none}}
+@media(max-width:600px){header h1{font-size:20px}.panel{padding:14px}nav{position:static}nav button{flex:1}}
+</style></head>
+<body>
+<header><div><h1>EduGest</h1><small>Gestion scolaire autonome – École privée El Kinana</small></div><div><small id="today"></small></div></header>
+<nav>
+<button class="active" data-tab="accueil">Accueil</button><button data-tab="classes">Classes</button><button data-tab="matieres">Matières</button><button data-tab="eleves">Élèves</button><button data-tab="notes">Notes</button><button data-tab="bulletins">Bulletins</button><button data-tab="sauvegarde">Sauvegarde</button>
+</nav>
+<main>
+<section id="accueil" class="panel active"><h2>Tableau de bord</h2><p class="muted">Gérez les classes, les matières, les élèves, les notes et les bulletins depuis un seul espace.</p><div class="stats"><div class="stat">Classes<b id="countClasses">0</b></div><div class="stat">Matières<b id="countSubjects">0</b></div><div class="stat">Élèves<b id="countStudents">0</b></div><div class="stat">Notes saisies<b id="countGrades">0</b></div></div><div class="notice">Les données sont enregistrées dans le navigateur de cet appareil. Utilisez régulièrement « Sauvegarde » pour télécharger une copie de vos données.</div></section>
+
+<section id="classes" class="panel"><h2>Gestion des classes</h2><div class="formrow"><div><label>Nom de la classe</label><input id="className" placeholder="Ex. 6AS"></div><div><label>Année scolaire</label><input id="classYear" placeholder="2026-2027" value="2026-2027"></div><button class="btn" onclick="addClass()">Ajouter</button></div><div class="tablewrap"><table><thead><tr><th>Classe</th><th>Année</th><th>Action</th></tr></thead><tbody id="classesRows"></tbody></table></div></section>
+
+<section id="matieres" class="panel"><h2>Matières et coefficients</h2><div class="formrow"><div><label>Classe</label><select id="subjectClass"></select></div><div><label>Matière</label><input id="subjectName" placeholder="Ex. Français"></div><div><label>Coefficient</label><input id="subjectCoef" type="number" min="0.1" step="0.1" value="1"></div><button class="btn" onclick="addSubject()">Ajouter</button></div><div class="tablewrap"><table><thead><tr><th>Classe</th><th>Matière</th><th>Coefficient</th><th>Action</th></tr></thead><tbody id="subjectsRows"></tbody></table></div></section>
+
+<section id="eleves" class="panel"><h2>Gestion des élèves</h2><div class="grid"><div><label>Nom et prénom</label><input id="studentName" placeholder="Nom complet"></div><div><label>Matricule</label><input id="studentCode" placeholder="Facultatif"></div><div><label>Classe</label><select id="studentClass"></select></div><div><label>Année scolaire</label><input id="studentYear" value="2026-2027"></div></div><div class="formrow"><button class="btn" onclick="addStudent()">Inscrire l'élève</button></div><div class="tablewrap"><table><thead><tr><th>Nom et prénom</th><th>Matricule</th><th>Classe</th><th>Année</th><th>Moyenne générale /20</th><th>Rang</th><th>Action</th></tr></thead><tbody id="studentsRows"></tbody></table></div></section>
+
+<section id="notes" class="panel"><h2>Saisie des notes</h2><div class="grid"><div><label>Classe</label><select id="gradeClass" onchange="refreshGradeChoices()"></select></div><div><label>Élève</label><select id="gradeStudent"></select></div><div><label>Matière</label><select id="gradeSubject"></select></div><div><label>Note sur</label><select id="gradeScale"><option value="20">20</option><option value="10">10</option><option value="100">100</option></select></div><div><label>Note obtenue</label><input id="gradeValue" type="number" min="0" step="0.25"></div><div><label>Évaluation</label><input id="gradeLabel" placeholder="Devoir 1, composition…"></div></div><div class="formrow"><button class="btn" onclick="addGrade()">Enregistrer la note</button></div><div class="tablewrap"><table><thead><tr><th>Élève</th><th>Classe</th><th>Matière</th><th>Évaluation</th><th>Note /20</th><th>Action</th></tr></thead><tbody id="gradesRows"></tbody></table></div>
+<h3>Moyennes et rangs automatiques de la classe</h3><p class="muted">Calculés automatiquement après chaque saisie de note, avec les coefficients.</p>
+<div class="tablewrap"><table><thead><tr><th>Élève</th><th>Moyenne générale /20</th><th>Rang</th></tr></thead><tbody id="classResultsRows"></tbody></table></div></section>
+
+<section id="bulletins" class="panel"><h2>Bulletins scolaires</h2><div class="grid no-print"><div><label>Classe</label><select id="reportClass" onchange="refreshReportStudents()"></select></div><div><label>Élève</label><select id="reportStudent"></select></div><div><label>Période</label><input id="reportPeriod" value="1er trimestre"></div></div><div class="formrow no-print"><button class="btn success" onclick="generateReport()">Afficher le bulletin</button><button class="btn secondary" onclick="window.print()">Imprimer / PDF</button></div><div id="report"><p class="muted">Choisissez une classe et un élève, puis cliquez sur « Afficher le bulletin ».</p></div></section>
+
+<section id="sauvegarde" class="panel"><h2>Sauvegarde et restauration</h2><p>Exportez toutes les données dans un fichier JSON pour les conserver ou les transférer vers un autre appareil.</p><div class="formrow"><button class="btn success" onclick="exportData()">Télécharger la sauvegarde</button><div><label>Restaurer une sauvegarde JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button class="btn" onclick="importData()">Restaurer</button></div><div class="notice">Attention : la restauration remplace les données actuellement présentes dans ce navigateur.</div><button class="btn danger" onclick="clearData()">Effacer toutes les données</button></section>
+</main>
+<script>
+const KEY='edugest_school_local_v1';
+let db=load();
+function empty(){return {classes:[],subjects:[],students:[],grades:[]}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){return empty()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clsName(x){return db.classes.find(c=>c.id===x)?.name||'—'}
+function stuName(x){return db.students.find(s=>s.id===x)?.name||'—'}
+function subName(x){return db.subjects.find(s=>s.id===x)?.name||'—'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));render()});
+function addClass(){let name=className.value.trim(),year=classYear.value.trim();if(!name)return alert('Saisissez le nom de la classe.');if(db.classes.some(c=>c.name.toLowerCase()===name.toLowerCase()&&c.year===year))return alert('Cette classe existe déjà.');db.classes.push({id:id(),name,year});className.value='';save()}
+function delClass(x){if(!confirm('Supprimer cette classe ?'))return;db.classes=db.classes.filter(c=>c.id!==x);let ss=db.students.filter(s=>s.classId===x).map(s=>s.id);db.students=db.students.filter(s=>s.classId!==x);db.subjects=db.subjects.filter(s=>s.classId!==x);db.grades=db.grades.filter(g=>!ss.includes(g.studentId));save()}
+function addSubject(){let classId=subjectClass.value,name=subjectName.value.trim(),coef=Number(subjectCoef.value);if(!classId)return alert('Créez ou choisissez une classe.');if(!name||!(coef>0))return alert('Vérifiez la matière et le coefficient.');db.subjects.push({id:id(),classId,name,coef});subjectName.value='';save()}
+function delSubject(x){if(!confirm('Supprimer cette matière et ses notes ?'))return;db.subjects=db.subjects.filter(s=>s.id!==x);db.grades=db.grades.filter(g=>g.subjectId!==x);save()}
+function addStudent(){let name=studentName.value.trim(),classId=studentClass.value;if(!name||!classId)return alert('Saisissez le nom et choisissez une classe.');db.students.push({id:id(),name,code:studentCode.value.trim(),classId,year:studentYear.value.trim()});studentName.value='';studentCode.value='';save()}
+function delStudent(x){if(!confirm('Supprimer cet élève et toutes ses notes ?'))return;db.students=db.students.filter(s=>s.id!==x);db.grades=db.grades.filter(g=>g.studentId!==x);save()}
+function refreshGradeChoices(){let c=gradeClass.value;fill('gradeStudent',db.students.filter(s=>s.classId===c).map(s=>[s.id,s.name]));fill('gradeSubject',db.subjects.filter(s=>s.classId===c).map(s=>[s.id,s.name+' (coef. '+s.coef+')']))}
+function addGrade(){let studentId=gradeStudent.value,subjectId=gradeSubject.value,val=Number(gradeValue.value),scale=Number(gradeScale.value);if(!studentId||!subjectId)return alert('Choisissez un élève et une matière.');if(gradeValue.value===''||val<0||val>scale)return alert('La note doit être comprise entre 0 et '+scale+'.');db.grades.push({id:id(),studentId,subjectId,value:val,scale,label:gradeLabel.value.trim()||'Évaluation',date:new Date().toISOString().slice(0,10)});gradeValue.value='';save()}
+function delGrade(x){db.grades=db.grades.filter(g=>g.id!==x);save()}
+function fill(id,items){let el=document.getElementById(id),old=el.value;el.innerHTML='<option value="">— Choisir —</option>'+items.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');if(items.some(x=>x[0]===old))el.value=old}
+function studentAverage(studentId,classId){
+ let weighted=0,totalCoef=0;
+ db.subjects.filter(m=>m.classId===classId).forEach(m=>{
+  let gs=db.grades.filter(g=>g.studentId===studentId&&g.subjectId===m.id);
+  if(gs.length){let a=gs.reduce((sum,g)=>sum+(g.value/g.scale*20),0)/gs.length;weighted+=a*m.coef;totalCoef+=m.coef;}
+ });
+ return totalCoef?weighted/totalCoef:null;
+}
+function classRankings(classId){
+ let list=db.students.filter(s=>s.classId===classId).map(s=>({id:s.id,avg:studentAverage(s.id,classId)})).filter(x=>x.avg!==null).sort((a,b)=>b.avg-a.avg);
+ let ranks={};list.forEach((x,i)=>{ranks[x.id]=i>0&&Math.abs(x.avg-list[i-1].avg)<0.000001?ranks[list[i-1].id]:i+1;});
+ return {list,ranks};
+}
+function render(){
+ fill('subjectClass',db.classes.map(c=>[c.id,c.name]));fill('studentClass',db.classes.map(c=>[c.id,c.name]));fill('gradeClass',db.classes.map(c=>[c.id,c.name]));fill('reportClass',db.classes.map(c=>[c.id,c.name]));
+ classesRows.innerHTML=db.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.year)}</td><td><button class="btn danger" onclick="delClass('${c.id}')">Supprimer</button></td></tr>`).join('');
+ subjectsRows.innerHTML=db.subjects.map(s=>`<tr><td>${esc(clsName(s.classId))}</td><td>${esc(s.name)}</td><td>${s.coef}</td><td><button class="btn danger" onclick="delSubject('${s.id}')">Supprimer</button></td></tr>`).join('');
+ studentsRows.innerHTML=db.students.map(s=>{let a=studentAverage(s.id,s.classId),r=classRankings(s.classId);return `<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(clsName(s.classId))}</td><td>${esc(s.year)}</td><td>${a===null?'—':a.toFixed(2)}</td><td>${r.ranks[s.id]?r.ranks[s.id]+' / '+r.list.length:'—'}</td><td><button class="btn danger" onclick="delStudent('${s.id}')">Supprimer</button></td></tr>`}).join('');
+ gradesRows.innerHTML=db.grades.slice().reverse().map(g=>{let s=db.students.find(x=>x.id===g.studentId),m=db.subjects.find(x=>x.id===g.subjectId);return `<tr><td>${esc(s?.name||'Élève supprimé')}</td><td>${esc(clsName(s?.classId))}</td><td>${esc(m?.name||'Matière supprimée')}</td><td>${esc(g.label)}</td><td>${(g.value/g.scale*20).toFixed(2)}</td><td><button class="btn danger" onclick="delGrade('${g.id}')">Supprimer</button></td></tr>`}).join('');
+let ranking=classRankings(gradeClass.value);
+classResultsRows.innerHTML=ranking.list.map(x=>`<tr><td>${esc(stuName(x.id))}</td><td><b>${x.avg.toFixed(2)} /20</b></td><td>${ranking.ranks[x.id]} / ${ranking.list.length}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Aucune moyenne calculable pour cette classe.</td></tr>';
+ countClasses.textContent=db.classes.length;countSubjects.textContent=db.subjects.length;countStudents.textContent=db.students.length;countGrades.textContent=db.grades.length;
+ refreshGradeChoices();refreshReportStudents();
+}
+function refreshReportStudents(){let c=reportClass.value;fill('reportStudent',db.students.filter(s=>s.classId===c).map(s=>[s.id,s.name]))}
+function generateReport(){
+ let st=db.students.find(s=>s.id===reportStudent.value);if(!st)return alert('Choisissez un élève.');
+ let subjects=db.subjects.filter(s=>s.classId===st.classId),rows=[];
+ subjects.forEach(m=>{let gs=db.grades.filter(g=>g.studentId===st.id&&g.subjectId===m.id);let avg=gs.length?gs.reduce((a,g)=>a+g.value/g.scale*20,0)/gs.length:null;rows.push({m,avg,count:gs.length})});
+ let avg=studentAverage(st.id,st.classId),ranking=classRankings(st.classId),rank=ranking.ranks[st.id];
+ let app=avg===null?'Notes insuffisantes':avg>=16?'Très bien':avg>=14?'Bien':avg>=12?'Assez bien':avg>=10?'Passable':'Insuffisant';
+ report.innerHTML=`<div style="text-align:center"><h2 style="margin-bottom:4px">ÉCOLE PRIVÉE EL KINANA</h2><h3 style="margin:5px">BULLETIN SCOLAIRE</h3><p>${esc(reportPeriod.value)}</p></div><hr><p><b>Élève :</b> ${esc(st.name)} &nbsp; <b>Matricule :</b> ${esc(st.code||'—')}</p><p><b>Classe :</b> ${esc(clsName(st.classId))} &nbsp; <b>Année :</b> ${esc(st.year)}</p><table><thead><tr><th>Matière</th><th>Coef.</th><th>Moyenne /20</th><th>Nombre de notes</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.m.name)}</td><td>${r.m.coef}</td><td>${r.avg===null?'—':r.avg.toFixed(2)}</td><td>${r.count}</td></tr>`).join('')}</tbody></table><h3>Résultats</h3><p><b>Moyenne générale :</b> ${avg===null?'—':avg.toFixed(2)+' /20'}</p><p><b>Rang :</b> ${rank?rank+' / '+ranking.list.length:'—'}</p><p><b>Appréciation :</b> ${app}</p><br><div style="display:flex;justify-content:space-between;margin-top:45px"><span>Signature du professeur</span><span>Cachet et signature de la direction</span></div>`;
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EduGest_sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(){let f=importFile.files[0];if(!f)return alert('Choisissez un fichier JSON.');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.classes||!d.students||!d.subjects||!d.grades)throw 0;if(!confirm('Remplacer les données actuelles ?'))return;db=d;save();alert('Sauvegarde restaurée.')}catch(e){alert('Fichier invalide.')}};r.readAsText(f)}
+function clearData(){if(confirm('Effacer définitivement toutes les données de cet appareil ?')){db=empty();save();report.innerHTML='<p class="muted">Aucun bulletin affiché.</p>'}}
+today.textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+render();
+</script></body></html>

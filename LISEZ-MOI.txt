@@ -1,23 +1,10 @@
-EDUGEST – VERSION AUTONOME
+EDUGEST – VERSION AVEC CONNEXION FIREBASE
 
-Contenu
-- index.html : application complète, sans serveur et sans Supabase.
-- Les données sont enregistrées dans le stockage local du navigateur.
-
-Démarrage
-1. Décompressez le fichier ZIP.
-2. Ouvrez index.html avec Chrome, Firefox ou Edge.
-3. Commencez par créer les classes, puis les matières et coefficients, puis les élèves.
-4. Saisissez les notes et générez les bulletins.
-5. Dans « Sauvegarde », téléchargez régulièrement une copie JSON.
-
-Bulletins
-- Les notes sont ramenées automatiquement sur 20.
-- La moyenne de chaque matière est la moyenne des notes saisies.
-- La moyenne générale est pondérée par les coefficients.
-- L'impression du bulletin permet de choisir « Enregistrer au format PDF ».
-
-Important
-Cette version est locale : les données restent sur le navigateur et l'appareil utilisés.
-Elles ne sont pas synchronisées entre plusieurs téléphones ou ordinateurs.
-Utilisez l'export JSON pour sauvegarder et transférer vos données.
+Cette version utilise le projet Firebase edugest-240.
+Elle nécessite Internet et un hébergement web HTTPS (ou localhost). Ne lancez pas index.html directement en mode fichier sur le téléphone.
+Le compte e-mail/mot de passe doit déjà exister dans Firebase Authentication.
+Les données sont stockées dans Firestore sous users/{UID}/data/main.
+Les règles Firestore doivent autoriser uniquement l’utilisateur connecté à lire/écrire dans son propre dossier users/{UID}/data.
+À la première connexion, si aucune donnée cloud n’existe mais que des données locales sont présentes, EduGest demande si vous souhaitez les envoyer vers le cloud.
+Une copie locale est également conservée. Utilisez régulièrement l’onglet Sauvegarde pour exporter un fichier JSON.
+Ne partagez jamais votre mot de passe. Évitez de modifier simultanément les données depuis plusieurs appareils.

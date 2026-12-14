@@ -26,12 +26,20 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{b
 @media(max-width:600px){header h1{font-size:20px}.panel{padding:14px}nav{position:static}nav button{flex:1}}
 </style></head>
 <body>
+<div id="authScreen" style="max-width:430px;margin:8vh auto;padding:22px;background:white;border:1px solid #dce4ec;border-radius:12px;box-shadow:0 2px 10px #18324b12">
+  <h2>Connexion à EduGest</h2><p class="muted">Connectez-vous avec le compte autorisé dans Firebase pour accéder à vos données scolaires.</p>
+  <label>Adresse e-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="Votre e-mail">
+  <label>Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+  <div class="formrow"><button class="btn" id="loginBtn" type="button">Se connecter</button><button class="btn secondary" id="logoutBtn" type="button" style="display:none">Déconnexion</button></div>
+  <p id="authMessage" class="muted" role="status">Connexion sécurisée.</p>
+</div>
+<div id="appRoot" style="display:none">
 <header><div><h1>EduGest</h1><small>Gestion scolaire autonome – École privée El Kinana</small></div><div><small id="today"></small></div></header>
 <nav>
 <button class="active" data-tab="accueil">Accueil</button><button data-tab="classes">Classes</button><button data-tab="matieres">Matières</button><button data-tab="eleves">Élèves</button><button data-tab="notes">Notes</button><button data-tab="bulletins">Bulletins</button><button data-tab="sauvegarde">Sauvegarde</button>
 </nav>
 <main>
-<section id="accueil" class="panel active"><h2>Tableau de bord</h2><p class="muted">Gérez les classes, les matières, les élèves, les notes et les bulletins depuis un seul espace.</p><div class="stats"><div class="stat">Classes<b id="countClasses">0</b></div><div class="stat">Matières<b id="countSubjects">0</b></div><div class="stat">Élèves<b id="countStudents">0</b></div><div class="stat">Notes saisies<b id="countGrades">0</b></div></div><div class="notice">Les données sont enregistrées dans le navigateur de cet appareil. Utilisez régulièrement « Sauvegarde » pour télécharger une copie de vos données.</div></section>
+<section id="accueil" class="panel active"><h2>Tableau de bord</h2><p class="muted">Gérez les classes, les matières, les élèves, les notes et les bulletins depuis un seul espace.</p><div class="stats"><div class="stat">Classes<b id="countClasses">0</b></div><div class="stat">Matières<b id="countSubjects">0</b></div><div class="stat">Élèves<b id="countStudents">0</b></div><div class="stat">Notes saisies<b id="countGrades">0</b></div></div><div class="notice">Les données sont enregistrées sur votre compte EduGest en ligne et conservées aussi sur cet appareil. Utilisez « Sauvegarde » pour télécharger une copie de sécurité.</div></section>
 
 <section id="classes" class="panel"><h2>Gestion des classes</h2><div class="formrow"><div><label>Nom de la classe</label><input id="className" placeholder="Ex. 6AS"></div><div><label>Année scolaire</label><input id="classYear" placeholder="2026-2027" value="2026-2027"></div><button class="btn" onclick="addClass()">Ajouter</button></div><div class="tablewrap"><table><thead><tr><th>Classe</th><th>Année</th><th>Action</th></tr></thead><tbody id="classesRows"></tbody></table></div></section>
 
@@ -47,6 +55,10 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{b
 
 <section id="sauvegarde" class="panel"><h2>Sauvegarde et restauration</h2><p>Exportez toutes les données dans un fichier JSON pour les conserver ou les transférer vers un autre appareil.</p><div class="formrow"><button class="btn success" onclick="exportData()">Télécharger la sauvegarde</button><div><label>Restaurer une sauvegarde JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button class="btn" onclick="importData()">Restaurer</button></div><div class="notice">Attention : la restauration remplace les données actuellement présentes dans ce navigateur.</div><button class="btn danger" onclick="clearData()">Effacer toutes les données</button></section>
 </main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const KEY='edugest_school_local_v1';
 let db=load();
@@ -106,5 +118,52 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'appli
 function importData(){let f=importFile.files[0];if(!f)return alert('Choisissez un fichier JSON.');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.classes||!d.students||!d.subjects||!d.grades)throw 0;if(!confirm('Remplacer les données actuelles ?'))return;db=d;save();alert('Sauvegarde restaurée.')}catch(e){alert('Fichier invalide.')}};r.readAsText(f)}
 function clearData(){if(confirm('Effacer définitivement toutes les données de cet appareil ?')){db=empty();save();report.innerHTML='<p class="muted">Aucun bulletin affiché.</p>'}}
 today.textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBIXk1p-WMWJtiWxi0Ge1lVPf1DpRyU-yE",
+  authDomain: "edugest-240.firebaseapp.com",
+  projectId: "edugest-240",
+  storageBucket: "edugest-240.firebasestorage.app",
+  messagingSenderId: "256697738481",
+  appId: "1:256697738481:web:034b8c677f35ba3109f550"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const cloud = firebase.firestore();
+let cloudReady = false, cloudSaveTimer = null, activeUid = null;
+function showAuthMessage(message, isError=false) {
+  const el=document.getElementById('authMessage'); el.textContent=message;
+  el.style.color=isError?'#b42318':'#667085';
+}
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  if(!email||!password) return showAuthMessage('Saisissez votre e-mail et votre mot de passe.',true);
+  const btn=document.getElementById('loginBtn'); btn.disabled=true; showAuthMessage('Connexion en cours…');
+  try { await auth.signInWithEmailAndPassword(email,password); }
+  catch(e) {
+    const msgs={'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte trouvé avec cet e-mail.','auth/wrong-password':'Mot de passe incorrect.','auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.','auth/network-request-failed':'Problème de connexion Internet.'};
+    showAuthMessage(msgs[e.code]||('Connexion impossible : '+e.message),true);
+  } finally { btn.disabled=false; }
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>auth.signOut());
+auth.onAuthStateChanged(async user=>{
+  cloudReady=false;
+  if(!user){activeUid=null;document.getElementById('authScreen').style.display='block';document.getElementById('appRoot').style.display='none';document.getElementById('logoutBtn').style.display='none';showAuthMessage('Connectez-vous pour ouvrir EduGest.');return;}
+  activeUid=user.uid; showAuthMessage('Chargement de vos données en ligne…');
+  try {
+    const ref=cloud.collection('users').doc(user.uid).collection('data').doc('main');
+    const snap=await ref.get();
+    if(snap.exists){const remote=snap.data().schoolData;if(remote&&remote.classes&&remote.students&&remote.subjects&&remote.grades){db=remote;localStorage.setItem(KEY,JSON.stringify(db));}}
+    else {
+      const hasLocal=db.classes.length||db.subjects.length||db.students.length||db.grades.length;
+      if(hasLocal&&confirm('Aucune donnée en ligne pour ce compte. Envoyer les données présentes sur cet appareil vers votre compte EduGest ?'))
+        await ref.set({schoolData:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    }
+    cloudReady=true;document.getElementById('authScreen').style.display='none';document.getElementById('appRoot').style.display='block';document.getElementById('logoutBtn').style.display='inline-block';render();
+  } catch(e){showAuthMessage('Impossible de charger les données. Vérifiez les règles Firestore et votre connexion. '+e.message,true);await auth.signOut();}
+});
+const originalSave=save;
+save=function(){localStorage.setItem(KEY,JSON.stringify(db));render();if(cloudReady&&activeUid){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{await cloud.collection('users').doc(activeUid).collection('data').doc('main').set({schoolData:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){alert('La sauvegarde en ligne a échoué. Vos données restent sur cet appareil. Vérifiez Internet puis réessayez.');}},700);}};
 render();
 </script></body></html>

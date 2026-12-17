@@ -7,23 +7,47 @@
 <title>EduGest – Gestion scolaire</title>
 <style>
 :root{--navy:#17324d;--blue:#245b86;--light:#f2f6fa;--line:#dce4ec;--ink:#203040;--muted:#66788a;--green:#16794b;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:var(--light);color:var(--ink)}
-button,input,select{font:inherit}button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+*{box-sizing:border-box}
+body{margin:0;font:15px Arial,sans-serif;background:var(--light);color:var(--ink)}
+button,input,select{font:inherit}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
 input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
 header{background:var(--navy);color:white;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:20px;margin:0}header small{opacity:.8}
+header h1{font-size:20px;margin:0}
+header small{opacity:.8}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 main{max-width:1100px;margin:18px auto;padding:0 14px}
 .panel,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 #authScreen{max-width:420px;margin:8vh auto;padding:22px}
-h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 12px}
-.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:13px;font-weight:bold;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:130px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e5edf4;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
-.table-wrap{overflow-x:auto}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px}.danger{background:#b42318}.secondary{background:#e5edf4;color:var(--navy)}
-.muted{color:var(--muted)}.status{font-size:13px;margin-top:10px}.ok{color:var(--green)}.error{color:var(--red)}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f5f8fb;border:1px solid var(--line);border-radius:10px;padding:14px}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:5px}
-.hidden{display:none!important}.note{font-size:13px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#e8f2ec;color:#17633f;border-radius:20px;padding:4px 8px;font-size:12px}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 12px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:bold;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:130px}
+.row>button,.row>label{margin-bottom:12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#e5edf4;color:var(--navy)}
+.tabs button.active{background:var(--navy);color:white}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px}
+.table-wrap{overflow-x:auto}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:7px 10px;font-size:12px}
+.danger{background:#b42318}
+.secondary{background:#e5edf4;color:var(--navy)}
+.muted{color:var(--muted)}
+.status{font-size:13px;margin-top:10px}
+.ok{color:var(--green)}
+.error{color:var(--red)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#f5f8fb;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:5px}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.pill{display:inline-block;background:#e8f2ec;color:#17633f;border-radius:20px;padding:4px 8px;font-size:12px}
 @media(max-width:600px){header{align-items:flex-start}main{margin:12px auto}.panel{padding:12px}th,td{padding:8px 6px}}
 @media print{header,.tabs,.no-print,button{display:none!important}body{background:white}.panel{border:0}main{max-width:none;margin:0;padding:0}}
 </style>
@@ -32,9 +56,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="authScreen" class="panel">
   <h1 style="color:#17324d;margin:0 0 6px">EduGest</h1>
   <p class="muted">Gestion d'établissement scolaire</p>
-  <div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="Votre e-mail"></div>
-  <div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
-  <button id="loginBtn" style="width:100%">Se connecter</button>
+  <form id="authForm">
+    <div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="Votre e-mail" required></div>
+    <div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required></div>
+    <button id="loginBtn" type="submit" style="width:100%">Se connecter</button>
+  </form>
   <p id="authMessage" class="status" role="status"></p>
   <p class="note">Utilisez un compte déjà créé dans Firebase Authentication. Cette application ne crée pas de nouveau compte automatiquement.</p>
 </section>
@@ -42,20 +68,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div id="appRoot" class="hidden">
 <header>
   <div><h1>EduGest</h1><small>Gestion scolaire · École privée El Kinana</small></div>
-  <div class="row" style="flex:0;align-items:center">
+  <div class="header-actions">
     <span id="syncStatus" style="font-size:12px">Connexion…</span>
-    <button id="logoutBtn" class="secondary">Déconnexion</button>
+    <button id="logoutBtn" type="button" class="secondary">Déconnexion</button>
   </div>
 </header>
 <main>
   <nav class="tabs no-print" id="tabs">
-    <button data-tab="home" class="active">Accueil</button>
-    <button data-tab="classes">Classes</button>
-    <button data-tab="subjects">Matières</button>
-    <button data-tab="students">Élèves</button>
-    <button data-tab="grades">Notes</button>
-    <button data-tab="bulletins">Bulletins</button>
-    <button data-tab="backup">Sauvegarde</button>
+    <button type="button" data-tab="home" class="active">Accueil</button>
+    <button type="button" data-tab="classes">Classes</button>
+    <button type="button" data-tab="subjects">Matières</button>
+    <button type="button" data-tab="students">Élèves</button>
+    <button type="button" data-tab="grades">Notes</button>
+    <button type="button" data-tab="bulletins">Bulletins</button>
+    <button type="button" data-tab="backup">Sauvegarde</button>
   </nav>
 
   <section id="page-home" class="page">
@@ -71,8 +97,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <section id="page-classes" class="page hidden">
     <div class="panel"><h2>Gestion des classes</h2>
       <form id="classForm" class="row">
-        <div class="field"><label>Nom de la classe</label><input id="className" required placeholder="Ex. 3AS"></div>
-        <div class="field"><label>Année scolaire</label><input id="classYear" placeholder="2026-2027"></div>
+        <div class="field"><label for="className">Nom de la classe</label><input id="className" required placeholder="Ex. 3AS"></div>
+        <div class="field"><label for="classYear">Année scolaire</label><input id="classYear" placeholder="2026-2027"></div>
         <button type="submit">Ajouter la classe</button>
       </form>
     </div>
@@ -82,8 +108,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <section id="page-subjects" class="page hidden">
     <div class="panel"><h2>Gestion des matières</h2>
       <form id="subjectForm" class="row">
-        <div class="field"><label>Nom de la matière</label><input id="subjectName" required placeholder="Ex. Français"></div>
-        <div class="field"><label>Coefficient</label><input id="subjectCoefficient" type="number" min="0.1" step="0.1" value="1" required></div>
+        <div class="field"><label for="subjectName">Nom de la matière</label><input id="subjectName" required placeholder="Ex. Français"></div>
+        <div class="field"><label for="subjectCoefficient">Coefficient</label><input id="subjectCoefficient" type="number" min="0.1" step="0.1" value="1" required></div>
         <button type="submit">Ajouter la matière</button>
       </form>
     </div>
@@ -93,13 +119,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <section id="page-students" class="page hidden">
     <div class="panel"><h2>Inscription des élèves</h2>
       <form id="studentForm" class="row">
-        <div class="field"><label>Nom et prénom</label><input id="studentName" required placeholder="Nom complet"></div>
-        <div class="field"><label>Classe</label><select id="studentClass" required></select></div>
+        <div class="field"><label for="studentName">Nom et prénom</label><input id="studentName" required placeholder="Nom complet"></div>
+        <div class="field"><label for="studentClass">Classe</label><select id="studentClass" required></select></div>
         <button type="submit">Ajouter l'élève</button>
       </form>
     </div>
     <div class="panel"><h3>Liste des élèves</h3>
-      <div class="field"><label>Filtrer par classe</label><select id="studentFilter"></select></div>
+      <div class="field"><label for="studentFilter">Filtrer par classe</label><select id="studentFilter"></select></div>
       <div id="studentsTable" class="table-wrap"></div>
     </div>
   </section>
@@ -108,26 +134,26 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <div class="panel"><h2>Saisie des notes</h2>
       <form id="gradeForm">
         <div class="row">
-          <div class="field"><label>Classe</label><select id="gradeClass" required></select></div>
-          <div class="field"><label>Élève</label><select id="gradeStudent" required></select></div>
-          <div class="field"><label>Matière</label><select id="gradeSubject" required></select></div>
+          <div class="field"><label for="gradeClass">Classe</label><select id="gradeClass" required></select></div>
+          <div class="field"><label for="gradeStudent">Élève</label><select id="gradeStudent" required></select></div>
+          <div class="field"><label for="gradeSubject">Matière</label><select id="gradeSubject" required></select></div>
         </div>
         <div class="row">
-          <div class="field"><label>Note sur 20</label><input id="gradeValue" type="number" min="0" max="20" step="0.25" required></div>
-          <div class="field"><label>Trimestre</label><select id="gradeTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div>
+          <div class="field"><label for="gradeValue">Note sur 20</label><input id="gradeValue" type="number" min="0" max="20" step="0.25" required></div>
+          <div class="field"><label for="gradeTerm">Trimestre</label><select id="gradeTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div>
           <button type="submit">Enregistrer la note</button>
         </div>
       </form>
       <p class="note">Une nouvelle note pour le même élève, la même matière et le même trimestre remplace l'ancienne note correspondante.</p>
     </div>
-    <div class="panel"><h3>Notes enregistrées</h3><div class="row"><div class="field"><label>Trimestre</label><select id="gradeListTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div></div><div id="gradesTable" class="table-wrap"></div></div>
+    <div class="panel"><h3>Notes enregistrées</h3><div class="row"><div class="field"><label for="gradeListTerm">Trimestre</label><select id="gradeListTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div></div><div id="gradesTable" class="table-wrap"></div></div>
   </section>
 
   <section id="page-bulletins" class="page hidden">
     <div class="panel no-print"><h2>Bulletins et classement</h2>
       <div class="row">
-        <div class="field"><label>Classe</label><select id="bulletinClass"></select></div>
-        <div class="field"><label>Trimestre</label><select id="bulletinTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div>
+        <div class="field"><label for="bulletinClass">Classe</label><select id="bulletinClass"></select></div>
+        <div class="field"><label for="bulletinTerm">Trimestre</label><select id="bulletinTerm"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></div>
         <button id="printBulletin" type="button">Imprimer / PDF</button>
       </div>
     </div>
@@ -138,11 +164,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <div class="panel"><h2>Sauvegarde des données</h2>
       <p>Les données sont enregistrées dans votre compte Firebase et synchronisées avec les appareils connectés au même compte.</p>
       <div class="row no-print">
-        <button id="exportBtn">Télécharger une copie JSON</button>
+        <button id="exportBtn" type="button">Télécharger une copie JSON</button>
         <label class="secondary" style="padding:10px 14px;border-radius:8px;cursor:pointer;text-align:center">Importer une copie JSON<input id="importFile" type="file" accept=".json,application/json" class="hidden"></label>
       </div>
       <p class="note">Avant d'importer un fichier, faites une copie de sauvegarde. L'importation remplace les données actuellement affichées par le contenu du fichier.</p>
-      <p id="backupMessage" class="status"></p>
+      <p id="backupMessage" class="status" role="status"></p>
     </div>
   </section>
 </main>
@@ -165,8 +191,9 @@ const firebaseConfig = {
 };
 
 const KEY = 'edugest_school_local_v1';
+const UID_KEY = 'edugest_last_uid';
 let db = {classes:[], subjects:[], students:[], grades:[]};
-let auth, cloud, activeUid = null, cloudReady = false, cloudSaveTimer = null;
+let auth, cloud, activeUid = null, cloudReady = false, cloudSaveTimer = null, cloudSaving = false, unsubscribeSnapshot = null;
 let currentTab = 'home';
 
 const $ = id => document.getElementById(id);
@@ -174,121 +201,618 @@ const makeId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const className = id => db.classes.find(x => x.id === id)?.name || 'Classe supprimée';
 const studentName = id => db.students.find(x => x.id === id)?.name || 'Élève supprimé';
+const studentClassName = studentId => {
+  const st = db.students.find(x => x.id === studentId);
+  return st ? className(st.classId) : '—';
+};
 const subjectName = id => db.subjects.find(x => x.id === id)?.name || 'Matière supprimée';
-const gradeValue = g => Number(g.value ?? g.note ?? 0);
+const gradeValue = g => {
+  const v = Number(String(g.value ?? g.note ?? 0).replace(',', '.'));
+  return Number.isFinite(v) ? v : 0;
+};
 const gradeTerm = g => String(g.term ?? g.trimester ?? g.trimestre ?? '1');
-const average = values => values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
 const fmt = n => n === null || !Number.isFinite(n) ? '—' : n.toFixed(2).replace('.',',');
 
-function showAuthMessage(message, error=false){ $('authMessage').textContent=message; $('authMessage').className='status '+(error?'error':''); }
-function setSync(message, error=false){ $('syncStatus').textContent=message; $('syncStatus').style.color=error?'#ffd4d0':'#d7f7e5'; }
+function showAuthMessage(message, error=false){
+  $('authMessage').textContent = message;
+  $('authMessage').className = 'status ' + (error ? 'error' : '');
+}
+function showBackupMessage(message, error=false){
+  $('backupMessage').textContent = message;
+  $('backupMessage').className = 'status ' + (error ? 'error' : (message ? 'ok' : ''));
+}
+function setSync(message, error=false){
+  $('syncStatus').textContent = message;
+  $('syncStatus').style.color = error ? '#ffd4d0' : '#d7f7e5';
+}
 function validData(value){
-  return value && Array.isArray(value.classes) && Array.isArray(value.subjects) && Array.isArray(value.students) && Array.isArray(value.grades);
+  return Boolean(
+    value &&
+    Array.isArray(value.classes) &&
+    Array.isArray(value.subjects) &&
+    Array.isArray(value.students) &&
+    Array.isArray(value.grades)
+  );
+}
+function extractSchoolData(docData){
+  if(!docData || typeof docData !== 'object') return null;
+  if(docData.schoolData && typeof docData.schoolData === 'object') return docData.schoolData;
+  if(Array.isArray(docData.classes) || Array.isArray(docData.subjects) || Array.isArray(docData.students) || Array.isArray(docData.grades)){
+    return docData;
+  }
+  return null;
+}
+function hasAnyData(value){
+  return Boolean(
+    value &&
+    ((value.classes && value.classes.length) ||
+     (value.subjects && value.subjects.length) ||
+     (value.students && value.students.length) ||
+     (value.grades && value.grades.length))
+  );
+}
+function normalizeData(value){
+  const src = value && typeof value === 'object' ? value : {};
+  const ensureId = list => Array.isArray(list) ? list.filter(x => x && typeof x === 'object').map(x => ({...x, id: x.id || makeId()})) : [];
+  return {
+    classes: ensureId(src.classes),
+    subjects: ensureId(src.subjects),
+    students: ensureId(src.students),
+    grades: ensureId(src.grades)
+  };
 }
 function loadLocal(){
-  try { const saved=JSON.parse(localStorage.getItem(KEY)||'null'); if(validData(saved)) db=saved; }
-  catch(e){ console.warn('Lecture locale impossible',e); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(validData(saved)) db = normalizeData(saved);
+  } catch(e){
+    console.warn('Lecture locale impossible', e);
+  }
 }
-function saveLocal(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+function saveLocal(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(db));
+  } catch(e){
+    console.warn('Sauvegarde locale impossible', e);
+  }
+}
+function getUserDocRef(uid){
+  return cloud.collection('users').doc(uid).collection('data').doc('main');
+}
+async function writeCloudData(){
+  if(!cloud || !activeUid) return;
+  cloudSaving = true;
+  try {
+    await getUserDocRef(activeUid).set({
+      schoolData: db,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    setSync('Données synchronisées');
+  } catch(e){
+    console.error('Erreur Firestore write:', e);
+    setSync('Erreur de synchronisation', true);
+    throw e;
+  } finally {
+    cloudSaving = false;
+  }
+}
+async function flushCloudSave(){
+  if(cloudSaveTimer){
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = null;
+    if(cloudReady && activeUid){
+      try {
+        await writeCloudData();
+      } catch(e){
+        console.error(e);
+      }
+    }
+  }
+}
 function save(){
   saveLocal();
   renderAll();
   if(cloudReady && activeUid){
     setSync('Synchronisation…');
     clearTimeout(cloudSaveTimer);
-    cloudSaveTimer=setTimeout(async()=>{
-      try{
-        await cloud.collection('users').doc(activeUid).collection('data').doc('main')
-          .set({schoolData:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-        setSync('Données synchronisées');
-      }catch(e){
-        console.error(e); setSync('Erreur de synchronisation',true);
-        alert('La sauvegarde en ligne a échoué. Les données restent sur cet appareil. Vérifiez les règles Firestore et Internet.');
+    cloudSaveTimer = setTimeout(async () => {
+      cloudSaveTimer = null;
+      try {
+        await writeCloudData();
+      } catch(e){
+        alert('La sauvegarde en ligne a échoué. Les données restent sur cet appareil. Vérifiez les règles Firestore et votre connexion Internet.');
       }
-    },600);
-  } else if(activeUid) setSync('Sauvegarde locale');
+    }, 600);
+  } else if(activeUid){
+    setSync('Sauvegarde locale');
+  }
 }
 function setOptions(select, items, placeholder, selected=''){
-  const old=selected || select.value;
-  select.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.label)+'</option>').join('');
-  if(items.some(x=>x.id===old)) select.value=old;
+  const old = selected || select.value;
+  select.innerHTML = '<option value="">' + esc(placeholder) + '</option>' +
+    items.map(x => '<option value="' + esc(x.id) + '">' + esc(x.label) + '</option>').join('');
+  if(items.some(x => x.id === old)) select.value = old;
 }
 function showPage(tab){
-  currentTab=tab;
-  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-  $('page-'+tab).classList.remove('hidden');
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  if(!$('page-' + tab)) return;
+  currentTab = tab;
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  $('page-' + tab).classList.remove('hidden');
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   renderAll();
 }
 function renderClasses(){
-  $('classesTable').innerHTML=db.classes.length?'<table><thead><tr><th>Classe</th><th>Année</th><th>Élèves</th><th>Action</th></tr></thead><tbody>'+db.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.year||'—')}</td><td>${db.students.filter(s=>s.classId===c.id).length}</td><td><button class="danger" data-delete-class="${esc(c.id)}">Supprimer</button></td></tr>`).join('')+'</tbody></table>':'<p class="muted">Aucune classe enregistrée.</p>';
+  $('classesTable').innerHTML = db.classes.length
+    ? '<table><thead><tr><th>Classe</th><th>Année</th><th>Élèves</th><th>Action</th></tr></thead><tbody>' +
+      db.classes.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.year || '—')}</td><td>${db.students.filter(s => s.classId === c.id).length}</td><td><button type="button" class="danger" data-delete-class="${esc(c.id)}">Supprimer</button></td></tr>`).join('') +
+      '</tbody></table>'
+    : '<p class="muted">Aucune classe enregistrée.</p>';
 }
 function renderSubjects(){
-  $('subjectsTable').innerHTML=db.subjects.length?'<table><thead><tr><th>Matière</th><th>Coefficient</th><th>Action</th></tr></thead><tbody>'+db.subjects.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.coefficient??1)}</td><td><button class="danger" data-delete-subject="${esc(s.id)}">Supprimer</button></td></tr>`).join('')+'</tbody></table>':'<p class="muted">Aucune matière enregistrée.</p>';
+  $('subjectsTable').innerHTML = db.subjects.length
+    ? '<table><thead><tr><th>Matière</th><th>Coefficient</th><th>Action</th></tr></thead><tbody>' +
+      db.subjects.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.coefficient ?? 1)}</td><td><button type="button" class="danger" data-delete-subject="${esc(s.id)}">Supprimer</button></td></tr>`).join('') +
+      '</tbody></table>'
+    : '<p class="muted">Aucune matière enregistrée.</p>';
 }
 function renderStudents(){
-  const classItems=db.classes.map(c=>({id:c.id,label:c.name}));
-  setOptions($('studentClass'),classItems,'Choisir une classe');
-  setOptions($('studentFilter'),[{id:'all',label:'Toutes les classes'},...classItems],'Toutes les classes','all');
-  const filter=$('studentFilter').value||'all';
-  const list=db.students.filter(s=>filter==='all'||s.classId===filter);
-  $('studentsTable').innerHTML=list.length?'<table><thead><tr><th>Élève</th><th>Classe</th><th>Action</th></tr></thead><tbody>'+list.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(className(s.classId))}</td><td><button class="danger" data-delete-student="${esc(s.id)}">Supprimer</button></td></tr>`).join('')+'</tbody></table>':'<p class="muted">Aucun élève dans cette sélection.</p>';
+  const classItems = db.classes.map(c => ({id: c.id, label: c.name}));
+  setOptions($('studentClass'), classItems, 'Choisir une classe');
+  const filterSelect = $('studentFilter');
+  const prevFilter = filterSelect.value || 'all';
+  filterSelect.innerHTML = '<option value="all">Toutes les classes</option>' +
+    classItems.map(x => '<option value="' + esc(x.id) + '">' + esc(x.label) + '</option>').join('');
+  filterSelect.value = (prevFilter === 'all' || classItems.some(x => x.id === prevFilter)) ? prevFilter : 'all';
+  const filter = filterSelect.value || 'all';
+  const list = db.students.filter(s => filter === 'all' || s.classId === filter);
+  $('studentsTable').innerHTML = list.length
+    ? '<table><thead><tr><th>Élève</th><th>Classe</th><th>Action</th></tr></thead><tbody>' +
+      list.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(className(s.classId))}</td><td><button type="button" class="danger" data-delete-student="${esc(s.id)}">Supprimer</button></td></tr>`).join('') +
+      '</tbody></table>'
+    : '<p class="muted">Aucun élève dans cette sélection.</p>';
 }
 function renderGradeSelectors(){
-  const classes=db.classes.map(c=>({id:c.id,label:c.name}));
-  setOptions($('gradeClass'),classes,'Choisir une classe');
-  setOptions($('bulletinClass'),classes,'Choisir une classe');
-  const cid=$('gradeClass').value;
-  setOptions($('gradeStudent'),db.students.filter(s=>s.classId===cid).map(s=>({id:s.id,label:s.name})),'Choisir un élève');
-  setOptions($('gradeSubject'),db.subjects.map(s=>({id:s.id,label:s.name+' (coef. '+(s.coefficient??1)+')'})),'Choisir une matière');
+  const classes = db.classes.map(c => ({id: c.id, label: c.name}));
+  setOptions($('gradeClass'), classes, 'Choisir une classe');
+  setOptions($('bulletinClass'), classes, 'Choisir une classe');
+  const cid = $('gradeClass').value;
+  setOptions($('gradeStudent'), db.students.filter(s => s.classId === cid).map(s => ({id: s.id, label: s.name})), 'Choisir un élève');
+  setOptions($('gradeSubject'), db.subjects.map(s => ({id: s.id, label: s.name + ' (coef. ' + (s.coefficient ?? 1) + ')'})), 'Choisir une matière');
 }
 function renderGrades(){
-  const term=$('gradeListTerm').value;
-  const list=db.grades.filter(g=>gradeTerm(g)===term);
-  $('gradesTable').innerHTML=list.length?'<table><thead><tr><th>Élève</th><th>Matière</th><th>Note /20</th><th>Action</th></tr></thead><tbody>'+list.map(g=>`<tr><td>${esc(studentName(g.studentId))}</td><td>${esc(subjectName(g.subjectId))}</td><td>${fmt(gradeValue(g))}</td><td><button class="danger" data-delete-grade="${esc(g.id)}">Supprimer</button></td></tr>`).join('')+'</tbody></table>':'<p class="muted">Aucune note pour ce trimestre.</p>';
+  const term = String($('gradeListTerm').value || '1');
+  const list = db.grades.filter(g => gradeTerm(g) === term);
+  $('gradesTable').innerHTML = list.length
+    ? '<table><thead><tr><th>Élève</th><th>Classe</th><th>Matière</th><th>Note /20</th><th>Action</th></tr></thead><tbody>' +
+      list.map(g => `<tr><td>${esc(studentName(g.studentId))}</td><td>${esc(studentClassName(g.studentId))}</td><td>${esc(subjectName(g.subjectId))}</td><td>${fmt(gradeValue(g))}</td><td><button type="button" class="danger" data-delete-grade="${esc(g.id)}">Supprimer</button></td></tr>`).join('') +
+      '</tbody></table>'
+    : '<p class="muted">Aucune note pour ce trimestre.</p>';
 }
 function studentAverage(studentId, term){
-  const grades=db.grades.filter(g=>g.studentId===studentId&&gradeTerm(g)===String(term));
-  let total=0, coefs=0;
-  grades.forEach(g=>{const s=db.subjects.find(x=>x.id===g.subjectId);const coef=Number(s?.coefficient??1);if(Number.isFinite(coef)&&coef>0){total+=gradeValue(g)*coef;coefs+=coef;}});
-  return coefs?total/coefs:null;
+  const grades = db.grades.filter(g => g.studentId === studentId && gradeTerm(g) === String(term));
+  let total = 0, coefs = 0;
+  grades.forEach(g => {
+    const s = db.subjects.find(x => x.id === g.subjectId);
+    const coef = Number(s?.coefficient ?? 1);
+    if(Number.isFinite(coef) && coef > 0){
+      total += gradeValue(g) * coef;
+      coefs += coef;
+    }
+  });
+  return coefs ? total / coefs : null;
 }
 function classRanking(classId, term){
-  return db.students.filter(s=>s.classId===classId).map(s=>({student:s,avg:studentAverage(s.id,term)}))
-    .sort((a,b)=>(b.avg??-1)-(a.avg??-1));
+  return db.students
+    .filter(s => s.classId === classId)
+    .map(s => ({student: s, avg: studentAverage(s.id, term)}))
+    .sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1));
 }
 function renderBulletin(){
-  const cid=$('bulletinClass').value, term=$('bulletinTerm').value;
-  if(!cid){$('bulletinContent').innerHTML='<p class="muted">Choisissez une classe pour afficher le bulletin.</p>';return;}
-  const ranking=classRanking(cid,term);
-  if(!ranking.length){$('bulletinContent').innerHTML='<p class="muted">Aucun élève dans cette classe.</p>';return;}
-  $('bulletinContent').innerHTML=`<div style="text-align:center"><h2>ÉCOLE PRIVÉE EL KINANA</h2><h3>BULLETIN DE NOTES – ${esc(className(cid))}</h3><p>${term==='1'?'1er':term==='2'?'2e':'3e'} trimestre</p></div>
-  <div class="table-wrap"><table><thead><tr><th>Rang</th><th>Nom et prénom</th><th>Moyenne /20</th><th>Appréciation</th></tr></thead><tbody>${ranking.map((r,i)=>`<tr><td>${r.avg===null?'—':i+1}</td><td>${esc(r.student.name)}</td><td><strong>${fmt(r.avg)}</strong></td><td>${r.avg===null?'Pas de note':r.avg>=16?'Très bien':r.avg>=14?'Bien':r.avg>=12?'Assez bien':r.avg>=10?'Passable':'Insuffisant'}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Moyenne calculée avec les coefficients des matières. Les élèves sans note ne sont pas classés.</p>`;
+  const cid = $('bulletinClass').value, term = $('bulletinTerm').value;
+  if(!cid){
+    $('bulletinContent').innerHTML = '<p class="muted">Choisissez une classe pour afficher le bulletin.</p>';
+    return;
+  }
+  const ranking = classRanking(cid, term);
+  if(!ranking.length){
+    $('bulletinContent').innerHTML = '<p class="muted">Aucun élève dans cette classe.</p>';
+    return;
+  }
+  let currentRank = 0;
+  let prevAvg = null;
+  const rowsHtml = ranking.map((r, i) => {
+    let rankDisplay = '—';
+    if(r.avg !== null){
+      if(prevAvg !== null && Math.abs(r.avg - prevAvg) < 1e-9){
+        rankDisplay = currentRank;
+      } else {
+        currentRank = i + 1;
+        rankDisplay = currentRank;
+      }
+      prevAvg = r.avg;
+    }
+    const appreciation = r.avg === null
+      ? 'Pas de note'
+      : r.avg >= 16 ? 'Très bien'
+      : r.avg >= 14 ? 'Bien'
+      : r.avg >= 12 ? 'Assez bien'
+      : r.avg >= 10 ? 'Passable'
+      : 'Insuffisant';
+    return `<tr><td>${rankDisplay}</td><td>${esc(r.student.name)}</td><td><strong>${fmt(r.avg)}</strong></td><td>${appreciation}</td></tr>`;
+  }).join('');
+
+  $('bulletinContent').innerHTML =
+    `<div style="text-align:center"><h2>ÉCOLE PRIVÉE EL KINANA</h2><h3>BULLETIN DE NOTES – ${esc(className(cid))}</h3><p>${term === '1' ? '1er' : term === '2' ? '2e' : '3e'} trimestre</p></div>
+    <div class="table-wrap"><table><thead><tr><th>Rang</th><th>Nom et prénom</th><th>Moyenne /20</th><th>Appréciation</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+    <p class="note">Moyenne calculée avec les coefficients des matières. Les élèves sans note ne sont pas classés.</p>`;
 }
 function renderAll(){
-  $('countClasses').textContent=db.classes.length;$('countSubjects').textContent=db.subjects.length;
-  $('countStudents').textContent=db.students.length;$('countGrades').textContent=db.grades.length;
-  renderClasses();renderSubjects();renderStudents();renderGradeSelectors();renderGrades();renderBulletin();
+  $('countClasses').textContent = db.classes.length;
+  $('countSubjects').textContent = db.subjects.length;
+  $('countStudents').textContent = db.students.length;
+  $('countGrades').textContent = db.grades.length;
+  renderClasses();
+  renderSubjects();
+  renderStudents();
+  renderGradeSelectors();
+  renderGrades();
+  renderBulletin();
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)showPage(b.dataset.tab);});
-$('classForm').addEventListener('submit',e=>{
-  e.preventDefault();const name=$('className').value.trim(),year=$('classYear').value.trim();
-  if(!name)return;
-  if(db.classes.some(c=>String(c.name).toLowerCase()===name.toLowerCase()&&String(c.year||'')===year))return alert('Cette classe existe déjà.');
-  db.classes.push({id:makeId(),name,year});$('className').value='';$('classYear').value='';save();
+
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if(b) showPage(b.dataset.tab);
 });
-$('subjectForm').addEventListener('submit',e=>{
-  e.preventDefault();const name=$('subjectName').value.trim(),coefficient=Number($('subjectCoefficient').value);
-  if(!name||!Number.isFinite(coefficient)||coefficient<=0)return alert('Vérifiez le nom et le coefficient.');
-  if(db.subjects.some(s=>String(s.name).toLowerCase()===name.toLowerCase()))return alert('Cette matière existe déjà.');
-  db.subjects.push({id:makeId(),name,coefficient});$('subjectName').value='';$('subjectCoefficient').value='1';save();
+
+$('classForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('className').value.trim(), year = $('classYear').value.trim();
+  if(!name) return;
+  if(db.classes.some(c => String(c.name).toLowerCase() === name.toLowerCase() && String(c.year || '') === year)){
+    return alert('Cette classe existe déjà.');
+  }
+  db.classes.push({id: makeId(), name, year});
+  $('className').value = '';
+  $('classYear').value = '';
+  save();
 });
-$('studentForm').addEventListener('submit',e=>{
-  e.preventDefault();const name=$('studentName').value.trim(),classId=$('studentClass').value;
-  if(!name||!classId)return alert('Saisissez le nom et choisissez une classe.');
-  db.students.push({id:makeId(),name,classId});$('studentName').value='';save();
+
+$('subjectForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('subjectName').value.trim(), coefficient = Number(String($('subjectCoefficient').value).replace(',', '.'));
+  if(!name || !Number.isFinite(coefficient) || coefficient <= 0){
+    return alert('Vérifiez le nom et le coefficient.');
+  }
+  if(db.subjects.some(s => String(s.name).toLowerCase() === name.toLowerCase())){
+    return alert('Cette matière existe déjà.');
+  }
+  db.subjects.push({id: makeId(), name, coefficient});
+  $('subjectName').value = '';
+  $('subjectCoefficient').value = '1';
+  save();
 });
-$('studentFilter').addEventListener('change',renderStudents);
-$('gradeClass').addEventListener('change',()=>setOptions($('gradeStudent'),db.students.filter(s=>s.classId===$('gradeClass').value).map(s=>({id:s.id,label:s.name})),'Choisir un élève'));
-$('gradeForm').addEventListener(
+
+$('studentForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('studentName').value.trim(), classId = $('studentClass').value;
+  if(!name || !classId) return alert('Saisissez le nom et choisissez une classe.');
+  db.students.push({id: makeId(), name, classId});
+  $('studentName').value = '';
+  save();
+});
+
+$('studentFilter').addEventListener('change', renderStudents);
+
+$('gradeClass').addEventListener('change', () => {
+  setOptions(
+    $('gradeStudent'),
+    db.students.filter(s => s.classId === $('gradeClass').value).map(s => ({id: s.id, label: s.name})),
+    'Choisir un élève'
+  );
+});
+
+$('gradeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const classId = $('gradeClass').value;
+  const studentId = $('gradeStudent').value;
+  const subjectId = $('gradeSubject').value;
+  const rawVal = $('gradeValue').value.trim();
+  const term = String($('gradeTerm').value || '1');
+
+  if(!classId || !studentId || !subjectId){
+    return alert('Choisissez une classe, un élève et une matière.');
+  }
+  const value = Number(rawVal.replace(',', '.'));
+  if(rawVal === '' || !Number.isFinite(value) || value < 0 || value > 20){
+    return alert('La note doit être comprise entre 0 et 20.');
+  }
+
+  const existingIndex = db.grades.findIndex(
+    g => g.studentId === studentId && g.subjectId === subjectId && gradeTerm(g) === term
+  );
+  if(existingIndex !== -1){
+    db.grades[existingIndex] = {
+      ...db.grades[existingIndex],
+      studentId,
+      subjectId,
+      value,
+      term
+    };
+    db.grades = db.grades.filter((g, idx) =>
+      idx === existingIndex || !(g.studentId === studentId && g.subjectId === subjectId && gradeTerm(g) === term)
+    );
+  } else {
+    db.grades.push({id: makeId(), studentId, subjectId, value, term});
+  }
+
+  $('gradeValue').value = '';
+  $('gradeListTerm').value = term;
+  save();
+});
+
+$('gradeListTerm').addEventListener('change', renderGrades);
+$('bulletinClass').addEventListener('change', renderBulletin);
+$('bulletinTerm').addEventListener('change', renderBulletin);
+$('printBulletin').addEventListener('click', () => window.print());
+
+$('appRoot').addEventListener('click', e => {
+  const btnClass = e.target.closest('[data-delete-class]');
+  if(btnClass){
+    const id = btnClass.dataset.deleteClass;
+    if(!confirm('Supprimer cette classe ? Les élèves inscrits dans cette classe et leurs notes seront également supprimés.')) return;
+    const removedStudentIds = new Set(db.students.filter(s => s.classId === id).map(s => s.id));
+    db.classes = db.classes.filter(c => c.id !== id);
+    db.students = db.students.filter(s => s.classId !== id);
+    db.grades = db.grades.filter(g => !removedStudentIds.has(g.studentId));
+    save();
+    return;
+  }
+
+  const btnSubject = e.target.closest('[data-delete-subject]');
+  if(btnSubject){
+    const id = btnSubject.dataset.deleteSubject;
+    if(!confirm('Supprimer cette matière et toutes les notes associées ?')) return;
+    db.subjects = db.subjects.filter(s => s.id !== id);
+    db.grades = db.grades.filter(g => g.subjectId !== id);
+    save();
+    return;
+  }
+
+  const btnStudent = e.target.closest('[data-delete-student]');
+  if(btnStudent){
+    const id = btnStudent.dataset.deleteStudent;
+    if(!confirm('Supprimer cet élève et toutes ses notes ?')) return;
+    db.students = db.students.filter(s => s.id !== id);
+    db.grades = db.grades.filter(g => g.studentId !== id);
+    save();
+    return;
+  }
+
+  const btnGrade = e.target.closest('[data-delete-grade]');
+  if(btnGrade){
+    const id = btnGrade.dataset.deleteGrade;
+    if(!confirm('Supprimer cette note ?')) return;
+    db.grades = db.grades.filter(g => g.id !== id);
+    save();
+  }
+});
+
+$('exportBtn').addEventListener('click', () => {
+  try {
+    const payload = {
+      classes: db.classes,
+      subjects: db.subjects,
+      students: db.students,
+      grades: db.grades,
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'edugest-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showBackupMessage('Sauvegarde JSON téléchargée.');
+  } catch(e){
+    console.error(e);
+    showBackupMessage('Impossible de générer le fichier de sauvegarde.', true);
+  }
+});
+
+$('importFile').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if(!validData(parsed)){
+      showBackupMessage('Fichier invalide : structure EduGest attendue (classes, subjects, students, grades).', true);
+      e.target.value = '';
+      return;
+    }
+    if(!confirm('Importer ce fichier remplacera les données actuelles. Voulez-vous continuer ?')){
+      e.target.value = '';
+      return;
+    }
+    db = normalizeData(parsed);
+    save();
+    showBackupMessage('Importation réussie (' + db.students.length + ' élèves, ' + db.grades.length + ' notes).');
+  } catch(err){
+    console.error(err);
+    showBackupMessage('Erreur lors de la lecture du fichier JSON.', true);
+  } finally {
+    e.target.value = '';
+  }
+});
+
+function authErrorMessage(code){
+  switch(code){
+    case 'auth/invalid-email': return 'Adresse e-mail invalide.';
+    case 'auth/user-disabled': return 'Ce compte utilisateur est désactivé.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential': return 'E-mail ou mot de passe incorrect.';
+    case 'auth/too-many-requests': return 'Trop de tentatives. Veuillez réessayer dans quelques minutes.';
+    case 'auth/network-request-failed': return 'Erreur réseau. Vérifiez votre connexion Internet.';
+    default: return 'Connexion impossible (' + (code || 'erreur inconnue') + ').';
+  }
+}
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!auth){
+    return showAuthMessage('Firebase n’est pas chargé. Vérifiez votre connexion Internet et rechargez la page.', true);
+  }
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+  if(!email || !password){
+    return showAuthMessage('Veuillez saisir votre e-mail et votre mot de passe.', true);
+  }
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = 'Connexion…';
+  showAuthMessage('');
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+  } catch(err){
+    console.error(err);
+    showAuthMessage(authErrorMessage(err.code), true);
+  } finally {
+    $('loginBtn').disabled = false;
+    $('loginBtn').textContent = 'Se connecter';
+  }
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  await flushCloudSave();
+  if(unsubscribeSnapshot){
+    unsubscribeSnapshot();
+    unsubscribeSnapshot = null;
+  }
+  if(auth){
+    try {
+      await auth.signOut();
+    } catch(err){
+      console.error(err);
+      alert('Erreur lors de la déconnexion.');
+    }
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){
+    flushCloudSave();
+  }
+});
+
+async function startCloudSync(uid){
+  setSync('Chargement des données…');
+  const docRef = getUserDocRef(uid);
+  try {
+    const snap = await docRef.get();
+    if(activeUid !== uid) return;
+
+    if(snap.exists){
+      const remoteRaw = extractSchoolData(snap.data());
+      if(remoteRaw){
+        const remote = normalizeData(remoteRaw);
+        if(hasAnyData(remote) || !hasAnyData(db)){
+          db = remote;
+          saveLocal();
+        } else {
+          await writeCloudData();
+        }
+      } else if(hasAnyData(db)){
+        await writeCloudData();
+      }
+    } else if(hasAnyData(db)){
+      await writeCloudData();
+    }
+
+    cloudReady = true;
+    setSync('Données synchronisées');
+    renderAll();
+
+    if(unsubscribeSnapshot) unsubscribeSnapshot();
+    unsubscribeSnapshot = docRef.onSnapshot(liveSnap => {
+      if(activeUid !== uid || !cloudReady) return;
+      if(liveSnap.metadata.hasPendingWrites || cloudSaveTimer || cloudSaving) return;
+      if(!liveSnap.exists) return;
+      const liveData = extractSchoolData(liveSnap.data());
+      if(!liveData) return;
+      const normalized = normalizeData(liveData);
+      if(JSON.stringify(normalized) !== JSON.stringify(db)){
+        db = normalized;
+        saveLocal();
+        renderAll();
+      }
+      setSync('Données synchronisées');
+    }, err => {
+      console.error('Erreur écoute Firestore:', err);
+      setSync('Synchronisation interrompue', true);
+    });
+  } catch(err){
+    console.error('Erreur chargement Firestore:', err);
+    cloudReady = false;
+    if(err && err.code === 'permission-denied'){
+      setSync('Accès Firestore refusé', true);
+      alert('Accès refusé par les règles Firestore du projet edugest-240. Les données locales restent affichées.');
+    } else {
+      setSync('Mode hors ligne (sauvegarde locale)', true);
+    }
+  }
+}
+
+function initApp(){
+  if(typeof firebase === 'undefined'){
+    showAuthMessage('Impossible de charger les scripts Firebase. Vérifiez votre connexion Internet.', true);
+    return;
+  }
+  if(!firebase.apps.length){
+    firebase.initializeApp(firebaseConfig);
+  }
+  auth = firebase.auth();
+  cloud = firebase.firestore();
+
+  auth.onAuthStateChanged(async user => {
+    if(unsubscribeSnapshot){
+      unsubscribeSnapshot();
+      unsubscribeSnapshot = null;
+    }
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = null;
+
+    if(!user){
+      activeUid = null;
+      cloudReady = false;
+      db = {classes:[], subjects:[], students:[], grades:[]};
+      $('appRoot').classList.add('hidden');
+      $('authScreen').classList.remove('hidden');
+      $('authPassword').value = '';
+      renderAll();
+      return;
+    }
+
+    activeUid = user.uid;
+    cloudReady = false;
+    $('authScreen').classList.add('hidden');
+    $('appRoot').classList.remove('hidden');
+
+    const lastUid = localStorage.getItem(UID_KEY);
+    db = {classes:[], subjects:[], students:[], grades:[]};
+    if(!lastUid || lastUid === user.uid){
+      loadLocal();
+    }
+    localStorage.setItem(UID_KEY, user.uid);
+    renderAll();
+
+    await startCloudSync(user.uid);
+  });
+}
+
+initApp();
+</script>
+</body>
+</html>
